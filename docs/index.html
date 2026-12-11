@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Yunex — музыка не заканчивается на 404</title>
+  <meta
+    name="description"
+    content="Yunex находит доступные совпадения для удалённых и изменённых треков в Яндекс Музыке. Открытый код, Windows 10–11, без телеметрии."
+  >
+
+  <meta name="theme-color" content="#f2f0e9">
+
+  <meta property="og:title" content="Yunex — дайте плейлисту продолжение">
+  <meta
+    property="og:description"
+    content="Независимый компаньон для Яндекс Музыки, который помогает серым трекам снова зазвучать."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner shell">
+      <a class="logo" href="#top" aria-label="Yunex — на главную">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="12"/>
+          <path d="M10 13l10 10 10-10M20 23v7"/>
+        </svg>
+        <span>YUNEX</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#how">Как работает</a>
+        <a href="#principles">Принципы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <a class="header-download" href="#download">
+        Скачать
+        <span aria-hidden="true">↘</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Первый экран -->
+
+    <section class="hero shell" id="top">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          Независимый музыкальный компаньон
+        </div>
+
+        <h1>
+          Удалённый трек —
+          <span>не конец</span>
+          плейлиста.
+        </h1>
+
+        <div class="hero-bottom">
+          <p>
+            Yunex замечает недоступные композиции в Яндекс Музыке
+            и ищет, чем продолжить воспроизведение. Без лишних окон,
+            аккаунтов и сложных настроек.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download">
+              <span>Скачать для Windows</span>
+              <b aria-hidden="true">↓</b>
+            </a>
+
+            <a class="button button-ghost" href="#how">
+              Как это работает
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-meta" aria-label="Особенности">
+          <span>Windows 10–11</span>
+          <span>Open source</span>
+          <span>0% телеметрии</span>
+        </div>
+      </div>
+
+      <div class="hero-product reveal">
+        <div class="product-note product-note-top" aria-hidden="true">
+          LIVE DEMO<br>
+          NO AUDIO
+        </div>
+
+        <div class="app-window" id="demoApp">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+
+            <span>yunex / listener</span>
+
+            <div class="window-connection">
+              <i></i>
+              LOCAL
+            </div>
+          </div>
+
+          <div class="window-body">
+            <aside class="app-rail" aria-label="Декоративная панель приложения">
+              <div class="rail-logo">Y</div>
+
+              <div class="rail-nav" aria-hidden="true">
+                <span class="active">⌁</span>
+                <span>♪</span>
+                <span>↻</span>
+              </div>
+
+              <span class="rail-version">v.01</span>
+            </aside>
+
+            <div class="app-content">
+              <div class="app-heading">
+                <div>
+                  <small>СЕЙЧАС НАБЛЮДАЕМ</small>
+                  <h2>Моя волна</h2>
+                </div>
+
+                <button
+                  class="demo-mode"
+                  id="demoMode"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Включить или выключить восстановление Yunex"
+                >
+                  <span>Yunex</span>
+                  <i><b></b></i>
+                </button>
+              </div>
+
+              <div class="now-playing">
+                <div class="track-cover" id="trackCover" aria-hidden="true">
+                  <span class="cover-orbit"></span>
+                  <span class="cover-orbit"></span>
+                  <b>Y</b>
+                  <small id="coverIndex">018</small>
+                </div>
+
+                <div class="now-playing-info">
+                  <span class="demo-badge" id="demoBadge">
+                    <i></i>
+                    <span>Совпадение найдено</span>
+                  </span>
+
+                  <h3 id="demoTitle">Танцы под дождём</h3>
+                  <p id="demoArtist">Личный плейлист · восстановлено</p>
+
+                  <div class="demo-wave" id="demoWave" aria-hidden="true"></div>
+
+                  <div class="demo-transport">
+                    <button
+                      id="demoPlay"
+                      type="button"
+                      aria-label="Поставить демонстрацию на паузу"
+                    >
+                      <span id="demoPlaySymbol">Ⅱ</span>
+                    </button>
+
+                    <span id="demoCurrentTime">00:03</span>
+
+                    <input
+                      id="demoSeek"
+                      type="range"
+                      min="0"
+                      max="18"
+                      step="0.1"
+                      value="3"
+                      aria-label="Позиция демонстрационного фрагмента"
+                    >
+
+                    <span>00:18</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-queue-heading">
+                <span>В ПЛЕЙЛИСТЕ</span>
+                <span>СОСТОЯНИЕ</span>
+              </div>
+
+              <div class="demo-queue">
+                <button
+                  class="demo-track is-active"
+                  type="button"
+                  data-track="0"
+                  aria-pressed="true"
+                >
+                  <span class="queue-number">01</span>
+                  <span class="queue-copy">
+                    <strong>Танцы под дождём</strong>
+                    <small>03:42 · личный плейлист</small>
+                  </span>
+                  <span class="queue-state" data-track-state>Найдено</span>
+                </button>
+
+                <button
+                  class="demo-track"
+                  type="button"
+                  data-track="1"
+                  aria-pressed="false"
+                >
+                  <span class="queue-number">02</span>
+                  <span class="queue-copy">
+                    <strong>Неоновый город</strong>
+                    <small>04:08 · ночная подборка</small>
+                  </span>
+                  <span class="queue-state" data-track-state>Найдено</span>
+                </button>
+
+                <button
+                  class="demo-track"
+                  type="button"
+                  data-track="2"
+                  aria-pressed="false"
+                >
+                  <span class="queue-number">03</span>
+                  <span class="queue-copy">
+                    <strong>Остаться ещё</strong>
+                    <small>02:56 · сохранённое</small>
+                  </span>
+                  <span class="queue-state" data-track-state>Найдено</span>
+                </button>
+              </div>
+
+              <div class="app-readout">
+                <span id="demoReadout">
+                  Исходник недоступен. Продолжаем с найденного совпадения.
+                </span>
+                <b aria-hidden="true">↗</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-note product-note-bottom" aria-hidden="true">
+          404 → MATCH → PLAY
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая строка -->
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>СЕРЫЙ ТРЕК</span><i>→</i>
+        <span>ПОИСК</span><i>→</i>
+        <span>СОВПАДЕНИЕ</span><i>→</i>
+        <span>PLAY</span><i>✳</i>
+
+        <span>СЕРЫЙ ТРЕК</span><i>→</i>
+        <span>ПОИСК</span><i>→</i>
+        <span>СОВПАДЕНИЕ</span><i>→</i>
+        <span>PLAY</span><i>✳</i>
+      </div>
+    </div>
+
+    <!-- Главная мысль -->
+
+    <section class="statement shell">
+      <div class="section-label reveal">
+        <span>01</span>
+        <p>Зачем это нужно</p>
+      </div>
+
+      <div class="statement-content reveal">
+        <h2>
+          Один серый трек не должен
+          ломать <em>весь плейлист.</em>
+        </h2>
+
+        <div class="statement-aside">
+          <p>
+            Каталог меняется. Издания исчезают. Но собранная под настроение
+            музыка всё ещё имеет значение.
+          </p>
+
+          <p>
+            Yunex остаётся рядом и тихо делает свою работу — чтобы вы
+            продолжали слушать, а не разбирались с ошибками.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как работает -->
+
+    <section class="how" id="how">
+      <div class="shell">
+        <div class="how-heading reveal">
+          <div class="section-label section-label-light">
+            <span>02</span>
+            <p>Три простых действия</p>
+          </div>
+
+          <h2>
+            От обрыва<br>
+            до <span>play.</span>
+          </h2>
+
+          <p>
+            Не нужно ничего экспортировать, загружать или пересобирать
+            вручную. Yunex наблюдает за воспроизведением и реагирует,
+            когда это действительно необходимо.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-top">
+              <span>01 / NOTICE</span>
+              <div class="step-icon step-icon-broken" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <h3>Замечает обрыв</h3>
+            <p>
+              Композиция недоступна или изменилась. Привычный сценарий
+              прерывается — для Yunex это точка начала поиска.
+            </p>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-top">
+              <span>02 / MATCH</span>
+              <div class="step-icon step-icon-search" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <h3>Ищет совпадение</h3>
+            <p>
+              Приложение проверяет доступные варианты и выбирает подходящее
+              продолжение вместо молчания.
+            </p>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-top">
+              <span>03 / RESUME</span>
+              <div class="step-icon step-icon-play" aria-hidden="true">
+                <i></i>
+              </div>
+            </div>
+
+            <h3>Возвращает музыку</h3>
+            <p>
+              Воспроизведение продолжается, а вы остаётесь внутри
+              привычного музыкального сценария.
+            </p>
+          </article>
+        </div>
+
+        <p class="how-caption">
+          Yunex — независимый наблюдатель, а не модификация клиента
+          Яндекс Музыки.
+        </p>
+      </div>
+    </section>
+
+    <!-- Принципы -->
+
+    <section class="principles shell" id="principles">
+      <div class="principles-intro reveal">
+        <div class="section-label">
+          <span>03</span>
+          <p>Внутри и снаружи</p>
+        </div>
+
+        <h2>Минимум присутствия.<br>Максимум доверия.</h2>
+      </div>
+
+      <div class="principle-grid">
+        <article class="principle-card principle-card-wide reveal">
+          <span class="principle-index">01</span>
+          <div>
+            <h3>Клиент остаётся нетронутым</h3>
+            <p>
+              Yunex работает отдельно. Никакого патчинга, подмены файлов
+              или изменения привычного приложения.
+            </p>
+          </div>
+          <div class="principle-graphic graphic-window" aria-hidden="true">
+            <span></span>
+            <i>Y</i>
+          </div>
+        </article>
+
+        <article class="principle-card principle-card-blue reveal">
+          <span class="principle-index">02</span>
+          <div>
+            <h3>Локально.<br>Честно.</h3>
+            <p>
+              Ни аналитики, ни рекламных идентификаторов, ни скрытой
+              телеметрии.
+            </p>
+          </div>
+          <strong aria-hidden="true">0</strong>
+        </article>
+
+        <article class="principle-card reveal">
+          <span class="principle-index">03</span>
+          <div>
+            <h3>Открытый код</h3>
+            <p>
+              Репозиторий и релизы доступны на GitHub. Можно посмотреть,
+              проверить и предложить улучшение.
+            </p>
+          </div>
+          <a
+            href="https://github.com/mlotov/yunex"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Открыть репозиторий ↗
+          </a>
+        </article>
+
+        <article class="principle-card principle-card-acid reveal">
+          <span class="principle-index">04</span>
+          <div>
+            <h3>Два способа установки</h3>
+            <p>
+              Классический установщик или portable-версия — выбирайте
+              привычный сценарий.
+            </p>
+          </div>
+          <span class="format-label">.EXE</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Цитата -->
+
+    <section class="manifesto">
+      <div class="shell manifesto-inner reveal">
+        <span class="manifesto-mark" aria-hidden="true">✳</span>
+
+        <p>
+          Хорошая технология не просит на себя внимания.
+          <strong>Она просто не даёт музыке остановиться.</strong>
+        </p>
+
+        <div class="manifesto-signature">
+          <span>YUNEX</span>
+          <small>DESIGNED TO KEEP PLAYING</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="faq shell" id="faq">
+      <div class="faq-heading reveal">
+        <div class="section-label">
+          <span>04</span>
+          <p>Коротко о важном</p>
+        </div>
+
+        <h2>Перед тем<br>как нажать play.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details open>
+          <summary>
+            <span>Что именно делает Yunex?</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <p>
+            Yunex помогает находить доступные совпадения для удалённых
+            и изменённых треков, чтобы воспроизведение могло продолжиться.
+            Это независимый компаньон, а не замена Яндекс Музыке.
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            <span>Нужно ли изменять клиент Яндекс Музыки?</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <p>
+            Нет. Yunex не патчит клиент и не изменяет его файлы.
+            Приложение остаётся отдельным наблюдателем.
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            <span>Какие данные собирает приложение?</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <p>
+            В приложении нет рекламной аналитики и скрытой телеметрии.
+            Принцип работы можно независимо проверить по открытому коду
+            в репозитории проекта.
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            <span>Где можно посмотреть код и сообщить об ошибке?</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <p>
+            Код и релизы находятся на GitHub. Там же можно создать issue.
+            Новости проекта публикуются в Telegram-канале.
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            <span>Это официальный продукт Яндекса?</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <p>
+            Нет. Yunex — независимый проект и никак не связан с Яндексом.
+            Названия и товарные знаки принадлежат их правообладателям.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Скачивание -->
+
+    <section class="download" id="download">
+      <div class="download-decoration" aria-hidden="true">
+        <span>Y</span>
+        <i></i><i></i><i></i>
+      </div>
+
+      <div class="shell download-inner">
+        <div class="download-copy reveal">
+          <div class="section-label section-label-light">
+            <span>05</span>
+            <p>Точка входа</p>
+          </div>
+
+          <h2>
+            Пусть играет<br>
+            <span>дальше.</span>
+          </h2>
+
+          <p>
+            Один небольшой компаньон для Windows.
+            Установите, запустите и вернитесь к музыке.
+          </p>
+        </div>
+
+        <div class="download-panel reveal">
+          <a
+            class="download-main"
+            href="https://github.com/mlotov/yunex/releases/latest"
+          >
+            <span>
+              <small>ПОСЛЕДНИЙ СТАБИЛЬНЫЙ РЕЛИЗ</small>
+              <strong>Скачать Yunex</strong>
+            </span>
+            <b aria-hidden="true">↓</b>
+          </a>
+
+          <div class="download-options">
+            <a
+              href="https://github.com/mlotov/yunex/releases/latest"
+            >
+              Portable-версия <span>↗</span>
+            </a>
+
+            <a
+              href="https://github.com/mlotov/yunex"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Код на GitHub <span>↗</span>
+            </a>
+          </div>
+
+          <div class="release-meta">
+            <div>
+              <span>Версия</span>
+              <strong id="releaseVersion">LATEST</strong>
+            </div>
+            <div>
+              <span>Установщик</span>
+              <strong id="releaseSize">.EXE</strong>
+            </div>
+            <div>
+              <span>Система</span>
+              <strong>WIN 10–11</strong>
+            </div>
+            <div>
+              <span>Лицензия</span>
+              <strong>MIT</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-main">
+      <a class="logo" href="#top" aria-label="Yunex — наверх">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="12"/>
+          <path d="M10 13l10 10 10-10M20 23v7"/>
+        </svg>
+        <span>YUNEX</span>
+      </a>
+
+      <p>Если трек был важен,<br>дайте ему продолжение.</p>
+
+      <div class="footer-links">
+        <a
+          href="https://t.me/yunex_app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Telegram ↗</a>
+
+        <a
+          href="https://github.com/mlotov/yunex"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub ↗</a>
+
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+
+    <div class="shell footer-bottom">
+      <span>© <span id="currentYear">2026</span> YUNEX</span>
+
+      <p>
+        Независимый проект. Не связан с Яндексом.
+        «Яндекс Музыка» принадлежит соответствующему правообладателю.
+      </p>
+
+      <span>MADE FOR THE NEXT TRACK</span>
+    </div>
+  </footer>
+</body>
+</html>
